@@ -1,5 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -8,6 +9,8 @@ import { createClient } from "@/lib/supabase/server";
  * than trusting the cookie.
  */
 export async function getCurrentUser(): Promise<{ id: string; email: string | null } | null> {
+  // Supabase checks token expiry against the clock, so this must run at request time.
+  await connection();
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
