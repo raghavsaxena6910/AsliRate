@@ -25,7 +25,8 @@ export type AnalyticsEvent =
   | "share_link_created"
   | "excel_downloaded"
   | "results_printed"
-  | "calculator_used";
+  | "calculator_used"
+  | "gst_calculator_used";
 
 /** Link this browser's events to the signed-in account (by id only, never email). */
 export function identify(userId: string) {

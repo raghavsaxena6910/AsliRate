@@ -206,7 +206,7 @@ export const POSTS: Post[] = [
       {
         type: "note",
         title: "Let the calculator do the division",
-        text: "Our free [landed cost calculator](/tools/landed-cost-calculator) takes a price, says whether GST is in it, and shows the real cost per unit with or without credit. To compare several quotes at once, [try AsliRate free](/signup).",
+        text: "The free [GST calculator](/tools/gst-calculator) adds GST to a price or takes it out of an inclusive one. The [landed cost calculator](/tools/landed-cost-calculator) goes further and shows the real cost per unit with or without credit. To compare several quotes at once, [try AsliRate free](/signup).",
       },
     ],
     faq: [

@@ -56,7 +56,8 @@ export default function CalculatorPage() {
             <p>
               The numbers come from the same calculation engine AsliRate uses to rank full comparisons. Read more in{" "}
               <Link href="/blog/landed-cost-calculation">how to calculate landed cost</Link> and{" "}
-              <Link href="/blog/gst-inclusive-vs-exclusive-price">GST inclusive vs exclusive prices</Link>. This is general
+              <Link href="/blog/gst-inclusive-vs-exclusive-price">GST inclusive vs exclusive prices</Link>. To only add or remove
+              GST on a price, use the <Link href="/tools/gst-calculator">GST calculator</Link>. This is general
               information, not tax advice; confirm GST treatment with your accountant.
             </p>
           </section>

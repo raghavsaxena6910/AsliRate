@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/demo", 0.9],
     ["/pricing", 0.8],
     ["/tools/landed-cost-calculator", 0.8],
+    ["/tools/gst-calculator", 0.8],
     ["/blog", 0.7],
     ["/signup", 0.6],
     ["/contact", 0.3],

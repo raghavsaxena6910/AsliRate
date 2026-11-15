@@ -69,6 +69,9 @@ export function SiteFooter() {
           <Link href="/tools/landed-cost-calculator" className="hover:text-ink">
             Calculator
           </Link>
+          <Link href="/tools/gst-calculator" className="hover:text-ink">
+            GST calculator
+          </Link>
           <Link href="/privacy" className="hover:text-ink">
             Privacy
           </Link>

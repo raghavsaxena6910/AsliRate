@@ -15,6 +15,7 @@ Free plan: 3 comparisons a month. Pro: ₹999 a month plus GST for unlimited com
 - [Demo](${SITE}/demo): three sample quotes for 5,000 boxes, compared step by step
 - [Pricing](${SITE}/pricing): Free and Pro plans
 - [Landed cost calculator](${SITE}/tools/landed-cost-calculator): free, no sign-up
+- [GST calculator](${SITE}/tools/gst-calculator): add or remove GST at any rate, with the CGST, SGST and IGST split; free, no sign-up
 
 ## Guides
 ${POSTS.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.description}`).join("\n")}
