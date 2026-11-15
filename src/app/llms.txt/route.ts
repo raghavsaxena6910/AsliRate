@@ -14,6 +14,7 @@ Free plan: 3 comparisons a month. Pro: ₹999 a month plus GST for unlimited com
 - [Home](${SITE}/): what AsliRate does
 - [Demo](${SITE}/demo): three sample quotes for 5,000 boxes, compared step by step
 - [Pricing](${SITE}/pricing): Free and Pro plans
+- [Compare supplier quotes](${SITE}/tools/quote-comparison): type in two to four quotes and see them ranked on real cost; free, no sign-up
 - [Landed cost calculator](${SITE}/tools/landed-cost-calculator): free, no sign-up
 - [GST calculator](${SITE}/tools/gst-calculator): add or remove GST at any rate, with the CGST, SGST and IGST split; free, no sign-up
 

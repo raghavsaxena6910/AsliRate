@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Segmented } from "@/components/ui/segmented";
 import { Button } from "@/components/ui/button";
+import { singular } from "@/lib/units";
 
 type YesNo = "yes" | "no";
 
@@ -105,7 +106,7 @@ export function LandedCostCalculator() {
         <Field id="calc-unit" label="Unit">
           <Input id="calc-unit" value={unit} onChange={(e) => setUnit(e.target.value)} placeholder="pieces, kg, boxes" />
         </Field>
-        <Field id="calc-price" label={`Price per ${u.replace(/s$/, "")} (₹)`}>
+        <Field id="calc-price" label={`Price per ${singular(u)} (₹)`}>
           <Input id="calc-price" inputMode="decimal" className="num" value={price} onChange={(e) => setPrice(e.target.value)} />
         </Field>
         <Field id="calc-rate" label="GST rate">
@@ -153,7 +154,7 @@ export function LandedCostCalculator() {
         ) : (
           r && (
             <>
-              <p className="text-sm font-semibold tracking-wide text-ink-3 uppercase">Real cost per {u.replace(/s$/, "")} you need</p>
+              <p className="text-sm font-semibold tracking-wide text-ink-3 uppercase">Real cost per {singular(u)} you need</p>
               <p className="num mt-1 text-[2.6rem] leading-none font-extrabold tracking-[-0.03em] text-brand-deep">
                 {formatINR(r.effective_per_unit_paise)}
               </p>

@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["", 1],
     ["/demo", 0.9],
     ["/pricing", 0.8],
+    ["/tools/quote-comparison", 0.9],
+    ["/tools", 0.7],
     ["/tools/landed-cost-calculator", 0.8],
     ["/tools/gst-calculator", 0.8],
     ["/blog", 0.7],

@@ -134,7 +134,7 @@ export default function Home() {
                   <Link href="/demo">Try it with sample quotes</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link href="/signup">Create a free account</Link>
+                  <Link href="/tools/quote-comparison">Compare your own quotes</Link>
                 </Button>
               </div>
               <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-2">
@@ -222,7 +222,11 @@ export default function Home() {
               ))}
             </ol>
             <p className="mt-12 max-w-[70ch] border-t border-line pt-6 text-ink-2">
-              Only have one quote? Try the free{" "}
+              Want to try your own numbers first?{" "}
+              <Link href="/tools/quote-comparison" className="font-semibold text-brand underline underline-offset-2">
+                Compare your quotes without signing up
+              </Link>
+              . Only have one quote? Try the free{" "}
               <Link href="/tools/landed-cost-calculator" className="font-semibold text-brand underline underline-offset-2">
                 landed cost calculator
               </Link>

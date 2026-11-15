@@ -28,6 +28,9 @@ export function SiteHeader({ showDemoCta = true }: { showDemoCta?: boolean }) {
           <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
             <Link href="/blog">Guides</Link>
           </Button>
+          <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
+            <Link href="/tools">Free tools</Link>
+          </Button>
           <Button asChild variant="ghost" size="sm">
             <Link href="/pricing">Pricing</Link>
           </Button>
@@ -66,8 +69,8 @@ export function SiteFooter() {
           <Link href="/blog" className="hover:text-ink">
             Guides
           </Link>
-          <Link href="/tools/landed-cost-calculator" className="hover:text-ink">
-            Calculator
+          <Link href="/tools" className="hover:text-ink">
+            Free tools
           </Link>
           <Link href="/tools/gst-calculator" className="hover:text-ink">
             GST calculator
