@@ -151,12 +151,36 @@ export function parseDate(text: string): string | null {
 
 const VALID_GST_RATES = new Set([0, 0.25, 1.5, 3, 5, 12, 18, 28, 40]);
 
+const ABBREVIATIONS = /\b(?:pvt|ltd|co|no|nos|rs|mr|mrs|dr|st|inc|bros|m\/s|approx|qty|pcs|pc|sq|ft|in|mm|cm|kg|kgs|mtr|ltr|incl|excl|ref|vs|etc)\.?$/i;
+
+/**
+ * Pasted chat quotes often arrive as one long line: "Shree Balaji Packaging. 12x10x8 box Rs 18 per box + GST 18%.
+ * Freight extra Rs 6000." The reader works line by line, so split such lines into sentences first. A full stop only
+ * ends a sentence when a capital letter or a number follows and the word before it isn't an abbreviation like Pvt,
+ * Rs or No.
+ */
+export function splitSentences(line: string): string[] {
+  const out: string[] = [];
+  let start = 0;
+  const re = /([.;!?])\s+(?=[A-Z0-9₹])|\s+\|\s+/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(line))) {
+    const before = line.slice(start, m.index);
+    if (m[1] === "." && ABBREVIATIONS.test(before.trim())) continue;
+    out.push(before);
+    start = m.index + m[0].length;
+  }
+  out.push(line.slice(start));
+  return out.map((s) => s.trim()).filter(Boolean);
+}
+
 /* ------------------------------------------------------------------ */
 /* main reader                                                         */
 /* ------------------------------------------------------------------ */
 
 export function readQuote(input: ReadInput, ctx: ReadContext): ReadResult {
-  const lines = input.lines.map((l) => l.replace(/ /g, " ").trim()).filter(Boolean);
+  const cleanLines = input.lines.map((l) => l.replace(/ /g, " ").trim()).filter(Boolean);
+  const lines = ctx.method === "text" ? cleanLines.flatMap(splitSentences) : cleanLines;
   const all = lines.join("\n");
   const values: FormValues = {};
   const confidence: ReadResult["confidence"] = {};
@@ -226,7 +250,10 @@ export function readQuote(input: ReadInput, ctx: ReadContext): ReadResult {
     );
     const decimalUnit = new RegExp(String.raw`(?:₹|rs\.?\s*)?(\d[\d,]*\.\d{2})\s*(?:\/-)?\s+(?:${units})\b`, "gi");
     lines.forEach((line, idx) => {
-      if (/\b(freight|transport|cartage|courier|shipping|advance|total|amount|grand)\b/i.test(line)) return;
+      if (/\b(advance|total|amount|grand)\b/i.test(line)) return;
+      // A line that mentions freight may still carry the unit price ("19.50 per box, freight included"),
+      // but there only a price tied to a unit counts, never a bare amount.
+      const mentionsFreight = /\b(freight|transport|cartage|courier|shipping)\b/i.test(line);
       const ctxText = `${lines[idx - 1] ?? ""} ${line}`;
       const fit = overlap(want, ctxText);
       for (const [re, base] of [
@@ -234,6 +261,7 @@ export function readQuote(input: ReadInput, ctx: ReadContext): ReadResult {
         [perUnit, 3],
         [decimalUnit, 2],
       ] as const) {
+        if (mentionsFreight && re !== perUnit) continue;
         re.lastIndex = 0;
         let m: RegExpExecArray | null;
         while ((m = re.exec(line))) {
@@ -306,8 +334,15 @@ export function readQuote(input: ReadInput, ctx: ReadContext): ReadResult {
   const money = /(?:₹|rs\.?|inr)\s*(\d[\d,]*(?:\.\d{1,2})?)|(\d{1,3}(?:,\d{2,3})+(?:\.\d{1,2})?)(?:\s*\/-)?|(\d+(?:\.\d{1,2})?)\s*\/-/i;
   const freightLine = lines.find((l) => freightKw.test(l));
   if (freightLine) {
-    const amt = money.exec(freightLine);
-    const amount = amt ? cleanNumber(amt[1] ?? amt[2] ?? amt[3]) : null;
+    // Take the amount after the freight word, and never a per-unit price like "Rs 19.50 per box".
+    const after = freightLine.slice(freightKw.exec(freightLine)!.index);
+    const perUnitNext = new RegExp(String.raw`^\s*(?:\/-)?\s*(?:rs\.?|rupees)?\s*(?:per|\/|a)\s*(\d+)?\s*(?:${units})\b`, "i");
+    const moneyAll = new RegExp(money.source, "gi");
+    let amount: string | null = null;
+    for (let m = moneyAll.exec(after); m && !amount; m = moneyAll.exec(after)) {
+      if (perUnitNext.test(after.slice(m.index + m[0].length))) continue;
+      amount = cleanNumber(m[1] ?? m[2] ?? m[3]);
+    }
     if (/\b(free|included|inclusive|incl\.?|paid\s*by\s*(us|supplier)|nil|f\.?o\.?r\.?\s*(destination|site|your))\b/i.test(freightLine) && !amount) {
       set("freight_treatment", "freight_treatment", "included", 0.8, freightLine);
     } else if (amount) {

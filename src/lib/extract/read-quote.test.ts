@@ -4,7 +4,7 @@ import { compareQuotes } from "@/lib/engine/compare";
 import { formatINR } from "@/lib/engine/money";
 import { formToQuoteInput } from "@/lib/review/quote-form";
 import { fileToText, parseCsv } from "./files";
-import { parseDate, readQuote, toQuoteForm, type ReadContext } from "./read-quote";
+import { parseDate, readQuote, splitSentences, toQuoteForm, type ReadContext } from "./read-quote";
 
 const CTX: Omit<ReadContext, "method"> = {
   item: "3-ply corrugated shipping box, 12 × 10 × 8 in, brown kraft",
@@ -154,6 +154,48 @@ describe("reader rules", () => {
     const r = read("Rate 18.00 per box");
     expect(r.values.gst_treatment).toBe("extra");
     expect(r.confidence.gst_treatment).toBeLessThan(0.7);
+  });
+
+  it("reads a one-line WhatsApp quote with name, price, GST and freight", () => {
+    const r = read("Shree Balaji Packaging. 12x10x8 3 ply brown box Rs 18 per box + GST 18%. Freight extra Rs 6000. GSTIN 07BHKPR2219M1ZX");
+    expect(r.values).toMatchObject({
+      supplier_name: "Shree Balaji Packaging",
+      unit_price: "18",
+      gst_treatment: "extra",
+      gst_rate: "18",
+      freight_treatment: "extra",
+      freight: "6000",
+      supplier_gstin: "07BHKPR2219M1ZX",
+    });
+  });
+  it("reads a one-line all-inclusive quote without taking the price as freight", () => {
+    const r = read("Om Corrugators. 12x10x8 3 ply brown box Rs 19.50 per box all inclusive (GST and freight included). GSTIN 07BHKPR2219M1ZX");
+    expect(r.values).toMatchObject({
+      unit_price: "19.50",
+      gst_treatment: "included",
+      freight_treatment: "included",
+    });
+    expect(r.values.supplier_name).toBe("Om Corrugators");
+    expect(r.values.freight).toBeUndefined();
+  });
+  it("finds the price on a line that also says freight is included", () => {
+    const r = read("12x10x8 box 21 per box, freight included, GST extra");
+    expect(r.values.unit_price).toBe("21");
+    expect(r.values.freight_treatment).toBe("included");
+    expect(r.values.freight).toBeUndefined();
+  });
+  it("splits a sentence followed by a number, but not 'Rs. 18' or 'No. 5'", () => {
+    expect(splitSentences("Om Corrugators. 12x10x8 box at Rs. 19.50. Plot No. 5 Manesar")).toEqual([
+      "Om Corrugators",
+      "12x10x8 box at Rs. 19.50",
+      "Plot No. 5 Manesar",
+    ]);
+  });
+  it("doesn't split sentences on abbreviations", () => {
+    expect(splitSentences("M/s Shree Balaji Pvt. Ltd. Rate Rs. 18 per box. Freight extra")).toEqual([
+      "M/s Shree Balaji Pvt. Ltd. Rate Rs. 18 per box",
+      "Freight extra",
+    ]);
   });
 
   it.each([
