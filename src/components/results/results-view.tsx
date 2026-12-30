@@ -30,9 +30,8 @@ export function ResultsView({ result, rationale }: { result: ComparisonResult; r
   return (
     <div className="space-y-12">
       <section aria-labelledby="recommendation" className="rounded-lg border-2 border-stamp bg-stamp-2/50 p-5 sm:p-7">
-        <p className="text-sm font-semibold text-stamp">Lowest real cost</p>
-        <h2 id="recommendation" className="mt-1 text-[1.9rem] leading-tight font-bold tracking-[-0.015em] text-ink">
-          {best.supplier_name}
+        <h2 id="recommendation" className="t-h2">
+          {best.supplier_name} has the lowest real cost
         </h2>
         <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink">
           <span className="num font-semibold">{formatINR(best.effective_cost_paise)}</span> for {need} {unit}, or{" "}
@@ -55,7 +54,7 @@ export function ResultsView({ result, rationale }: { result: ComparisonResult; r
 
       <section aria-labelledby="ranking">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="ranking" className="text-xl font-bold text-ink">
+          <h2 id="ranking" className="t-h3">
             Ranking
           </h2>
           <p className="text-sm text-ink-3">
@@ -66,14 +65,14 @@ export function ResultsView({ result, rationale }: { result: ComparisonResult; r
       </section>
 
       <section aria-labelledby="warnings">
-        <h2 id="warnings" className="text-xl font-bold text-ink">
+        <h2 id="warnings" className="t-h3">
           Things to check
         </h2>
         <WarningsList results={results} />
       </section>
 
       <section aria-labelledby="why" className="max-w-[68ch]">
-        <h2 id="why" className="text-xl font-bold text-ink">
+        <h2 id="why" className="t-h3">
           Why this ranking
         </h2>
         <div className="mt-3 space-y-3 leading-relaxed text-ink-2">
@@ -163,7 +162,7 @@ function RankingTable({
     </ol>
     <div className="mt-4 hidden overflow-x-auto rounded-lg border border-line-2 md:block">
       <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
-        <thead className="bg-paper-2 text-xs font-medium text-ink-3">
+        <thead className="bg-paper-2 text-[13px] font-medium text-ink-3">
           <tr>
             <th scope="col" className="w-10 py-3 pl-4">
               <span className="sr-only">Rank</span>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function DemoPage() {
   return (
     <>
-      <SiteHeader showDemoCta={false} />
+      <SiteHeader />
       <main className="flex-1">
         <DemoFlow />
       </main>

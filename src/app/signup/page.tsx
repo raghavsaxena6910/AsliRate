@@ -11,12 +11,12 @@ export default function SignupPage() {
       <main className="flex-1">
         <div className="mx-auto grid max-w-5xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:py-16">
           <div className="max-w-lg">
-            <h1 className="text-[2rem] leading-tight font-bold tracking-[-0.02em] text-ink">Create your AsliRate account</h1>
+            <h1 className="t-h1">Create your AsliRate account</h1>
             <p className="mt-2 mb-8 text-lg text-ink-2">Free for 3 comparisons a month, up to 6 quotes each. No card needed.</p>
             <SignupForm />
           </div>
           <aside className="self-start rounded-xl bg-paper-2 p-7">
-            <h2 className="text-xl font-bold text-ink">What happens next</h2>
+            <h2 className="t-h3">What happens next</h2>
             <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-ink-2">
               <li>Tell us about your company, so GST credit is counted correctly.</li>
               <li>Describe what you&rsquo;re buying and add 2 to 6 quotes in any format.</li>

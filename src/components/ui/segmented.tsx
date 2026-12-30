@@ -32,7 +32,7 @@ function Segmented<T extends string>({
           key={o.value}
           value={o.value}
           className={cn(
-            "flex-1 whitespace-nowrap rounded-[5px] px-2.5 py-1.5 text-sm font-medium text-ink-2 transition-colors",
+            "flex-1 leading-tight sm:whitespace-nowrap rounded-[5px] min-h-9.5 px-2.5 py-1.5 text-sm font-medium text-ink-2 transition-colors",
             "data-[state=checked]:bg-white data-[state=checked]:text-ink data-[state=checked]:shadow-[0_0_0_1px_var(--line-2)]",
             "focus-visible:outline-2 focus-visible:outline-carbon",
           )}

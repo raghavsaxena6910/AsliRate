@@ -34,8 +34,7 @@ export default function ToolsPage() {
       <SiteHeader />
       <main className="flex-1">
         <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-          <p className="text-sm font-semibold tracking-wide text-brand uppercase">Free tools</p>
-          <h1 className="mt-2 text-[2.2rem] leading-[1.1] font-bold tracking-[-0.02em] text-ink sm:text-[2.6rem]">
+          <h1 className="t-h1">
             Calculators for buyers
           </h1>
           <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-ink-2">
@@ -44,7 +43,7 @@ export default function ToolsPage() {
           <ul className="mt-8 divide-y divide-line border-y border-line">
             {TOOLS.map((t) => (
               <li key={t.href} className="py-6">
-                <h2 className="text-xl font-bold text-ink">
+                <h2 className="t-h3">
                   <Link href={t.href} className="hover:underline">
                     {t.name}
                   </Link>

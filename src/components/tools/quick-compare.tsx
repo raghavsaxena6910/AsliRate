@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, Plus, Trash2, Trophy } from "lucide-react";
+import { AlertTriangle, Plus, Trash2 } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { compareQuotes } from "@/lib/engine/compare";
 import { formatINR, formatQty, rupeesToPaise } from "@/lib/engine/money";
@@ -141,6 +141,17 @@ export function QuickCompare() {
     }
   }, [out]);
 
+  // Hide the phone summary bar once the full result is on screen.
+  const resultRef = useRef<HTMLElement>(null);
+  const [resultSeen, setResultSeen] = useState(false);
+  useEffect(() => {
+    const el = resultRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setResultSeen(e.isIntersecting || e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const res = "result" in out ? out.result : null;
   const best = res?.results[0];
   const lowestQuoted = useMemo(() => {
@@ -157,7 +168,7 @@ export function QuickCompare() {
   }, [rows]);
 
   return (
-    <div className="grid min-w-0 gap-8">
+    <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-start">
       <form className="grid min-w-0 gap-6" onSubmit={(e) => e.preventDefault()} aria-label="Your quotes">
         <fieldset className="grid gap-5 rounded-2xl border border-line-2 bg-white p-6 sm:grid-cols-3">
           <legend className="sr-only">What you are buying</legend>
@@ -180,7 +191,7 @@ export function QuickCompare() {
           </Group>
         </fieldset>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {rows.map((r, i) => (
             <fieldset key={r.id} className="grid min-w-0 content-start gap-4 rounded-2xl border border-line-2 bg-white p-5">
               <legend className="sr-only">Quote {i + 1}</legend>
@@ -206,7 +217,7 @@ export function QuickCompare() {
                     id={`${r.id}-rate`}
                     value={r.gstRate}
                     onChange={(e) => set(r.id, { gstRate: e.target.value })}
-                    className="h-11 w-full rounded-md border border-input bg-white px-3 text-[15px] text-ink"
+                    className="h-11 w-full rounded-md border border-input bg-white px-3 text-base text-ink sm:text-[15px]"
                   >
                     {["0", "5", "18", "40"].map((x) => (
                       <option key={x} value={x}>
@@ -289,78 +300,69 @@ export function QuickCompare() {
             Clear the sample and start blank
           </Button>
         </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-2xl bg-paper-2 p-6">
+          <p className="max-w-[46ch] leading-relaxed text-ink-2">
+            With a free account you can upload PDF, Excel and Word quotes instead of typing, then save, share and export the
+            comparison.
+          </p>
+          <Button asChild>
+            <Link href="/signup?ref=quick-compare">Create a free account</Link>
+          </Button>
+        </div>
       </form>
 
-      <section aria-live="polite" aria-label="Result" className="min-w-0 rounded-2xl border-2 border-brand bg-white p-6">
+      <section
+        ref={resultRef}
+        id="result"
+        aria-label="Result"
+        className="min-w-0 scroll-mt-20 rounded-2xl border-2 border-brand bg-white p-5 sm:p-6 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto"
+      >
         {"error" in out ? (
-          <p className="text-ink-2">{out.error}</p>
+          <p role="status" className="text-ink-2">
+            {out.error}
+          </p>
         ) : (
           res &&
           best && (
             <>
-              <p className="text-sm font-semibold tracking-wide text-ink-3 uppercase">Cheapest for you</p>
-              <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[2rem] leading-tight font-extrabold tracking-[-0.02em] text-brand-deep">{best.supplier_name}</span>
-                <span className="num text-xl font-semibold text-ink">
-                  {formatINR(best.effective_per_unit_paise)} per {singular(u)}
-                </span>
-              </p>
-              <p className="mt-2 max-w-[70ch] text-ink-2">
-                {res.results.length > 1 && res.savings_vs_runner_up_paise > 0
-                  ? `${formatINR(res.savings_vs_runner_up_paise)} cheaper on this order than ${res.results[1].supplier_name}. `
-                  : ""}
-                {lowestQuoted && lowestQuoted !== best.quote_id
-                  ? "The lowest rate on paper is not the cheapest once everything is counted."
-                  : ""}
-              </p>
-
-              <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Ranked quotes">
-                <table className="w-full min-w-[640px] text-left text-[15px]">
-                  <thead>
-                    <tr className="border-b border-line text-sm text-ink-3">
-                      <th scope="col" className="py-2 pr-3 font-medium">
-                        Rank
-                      </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
-                        Supplier
-                      </th>
-                      <th scope="col" className="py-2 pr-3 text-right font-medium">
-                        You buy
-                      </th>
-                      <th scope="col" className="py-2 pr-3 text-right font-medium">
-                        You pay
-                      </th>
-                      <th scope="col" className="py-2 pr-3 text-right font-medium">
-                        Real cost
-                      </th>
-                      <th scope="col" className="py-2 pr-3 text-right font-medium">
-                        Per {singular(u)}
-                      </th>
-                      <th scope="col" className="py-2 text-right font-medium">
-                        Above best
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line">
-                    {res.results.map((q) => (
-                      <tr key={q.quote_id} className={q.rank === 1 ? "bg-brand-2/50" : ""}>
-                        <td className="num py-2.5 pr-3">
-                          {q.rank === 1 ? <Trophy className="inline size-4 text-brand" aria-label="Best" /> : q.rank}
-                        </td>
-                        <td className="py-2.5 pr-3 font-semibold text-ink">{q.supplier_name}</td>
-                        <td className="num py-2.5 pr-3 text-right">{formatQty(q.purchase_qty_milli)}</td>
-                        <td className="num py-2.5 pr-3 text-right">{formatINR(q.cash_outlay_paise)}</td>
-                        <td className="num py-2.5 pr-3 text-right">{formatINR(q.effective_cost_paise)}</td>
-                        <td className="num py-2.5 pr-3 text-right font-semibold text-ink">{formatINR(q.effective_per_unit_paise)}</td>
-                        <td className="num py-2.5 text-right">{q.rank === 1 ? "" : `+ ${formatINR(q.difference_from_best_paise)}`}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div aria-live="polite">
+                <h2 className="t-h3 text-[1.45rem] leading-tight break-words">{best.supplier_name} is cheapest for you</h2>
+                <p className="mt-2 leading-relaxed text-ink-2">
+                  {res.results.length > 1 && res.savings_vs_runner_up_paise > 0
+                    ? `${formatINR(res.savings_vs_runner_up_paise)} less on this order than ${res.results[1].supplier_name}. `
+                    : ""}
+                  {lowestQuoted && lowestQuoted !== best.quote_id
+                    ? "The lowest rate on paper is not the cheapest once everything is counted."
+                    : ""}
+                </p>
               </div>
-              <p className="mt-2 text-sm text-ink-3">
-                Real cost is what the order costs you after GST you can claim back. Per {singular(u)} is the real cost
-                divided by the {formatQty(res.qty_needed_milli)} {u} you need.
+
+              <ol className="mt-5 border-t border-line" aria-label="Ranked quotes">
+                {res.results.map((q) => (
+                  <li key={q.quote_id} className="border-b border-line py-3.5">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="min-w-0 font-semibold break-words text-ink">
+                        <span className="num text-ink-3">{q.rank}.</span> {q.supplier_name}
+                      </span>
+                      <span className={`num shrink-0 text-lg font-bold ${q.rank === 1 ? "text-brand" : "text-ink"}`}>
+                        {formatINR(q.effective_per_unit_paise)}
+                      </span>
+                    </div>
+                    <p className="num mt-1 text-sm leading-relaxed text-ink-2">
+                      Buy {formatQty(q.purchase_qty_milli)}, pay {formatINR(q.cash_outlay_paise)}
+                      {q.gst_credit_paise > 0 && `, get ${formatINR(q.gst_credit_paise)} GST back`}
+                    </p>
+                    <p className="num text-sm text-ink-2">
+                      Real cost {formatINR(q.effective_cost_paise)}
+                      {q.rank > 1 && <span className="text-ink-3">, {formatINR(q.difference_from_best_paise)} above the best</span>}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3 text-[13px] leading-relaxed text-ink-3">
+                Rates are per {singular(u)}, for the {formatQty(res.qty_needed_milli)} {u} you need. Real cost is after GST you
+                can claim back.
               </p>
 
               {res.results.some((q) => q.warnings.some((w) => w.code !== "LOW_CONFIDENCE")) && (
@@ -379,20 +381,26 @@ export function QuickCompare() {
                   )}
                 </ul>
               )}
-
-              <div className="mt-6 border-t border-line pt-5">
-                <p className="max-w-[70ch] text-[15px] text-ink-2">
-                  Don&rsquo;t want to type? With a free account you upload the quotations as PDFs, Excel sheets or photos and
-                  AsliRate reads them for you. You can save the comparison, share it and export it to Excel.
-                </p>
-                <Button asChild className="mt-3">
-                  <Link href="/signup?ref=quick-compare">Create a free account</Link>
-                </Button>
-              </div>
             </>
           )
         )}
       </section>
+
+      {/* Phones: the answer stays in view while the quotes are being typed. */}
+      {best && !resultSeen && (
+        <a
+          href="#result"
+          className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line-2 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-14px_28px_-20px_rgba(15,31,23,0.45)] lg:hidden"
+        >
+          <span className="min-w-0">
+            <span className="block truncate font-semibold text-ink">{best.supplier_name} is cheapest</span>
+            <span className="num text-sm text-ink-2">
+              {formatINR(best.effective_per_unit_paise)} per {singular(u)}
+            </span>
+          </span>
+          <span className="shrink-0 font-semibold text-brand underline underline-offset-4">See ranking</span>
+        </a>
+      )}
     </div>
   );
 }

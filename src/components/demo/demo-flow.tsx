@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, FileSpreadsheet, FileText, Image as ImageIcon, Loader2, Upload } from "lucide-react";
+import Link from "next/link";
+import { Check, FileSpreadsheet, FileText, Image as ImageIcon, Loader2 } from "lucide-react";
 import { compareQuotes, LOW_CONFIDENCE_THRESHOLD, type ComparisonResult } from "@/lib/engine/compare";
 import { DEMO_FILES, DEMO_SETUP, demoQuoteForms, type DemoFile } from "@/lib/demo/demo-data";
 import {
@@ -58,11 +59,9 @@ export function DemoFlow() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-        <p className="rounded-full bg-carbon-2 px-3 py-1 text-[13px] font-semibold text-carbon">
-          Demo with sample quotes. Nothing is saved.
-        </p>
-        {step !== "setup" && (
+      <div className="mb-8 flex min-h-9 items-center justify-between gap-3">
+        <p className="text-[15px] text-ink-2">Worked example. Nothing is saved.</p>
+        {step !== "setup" && step !== "results" && (
           <Button variant="ghost" size="sm" onClick={reset}>
             Start again
           </Button>
@@ -118,8 +117,24 @@ export function DemoFlow() {
               Results
             </h1>
             <ResultsView result={result} />
-            <div className="mt-12 flex flex-wrap gap-3 border-t border-line pt-8">
-              <Button onClick={() => go("review")}>Edit the numbers</Button>
+            <div className="mt-12 rounded-2xl bg-brand-deep p-6 text-white sm:p-8">
+              <h2 className="t-h2 text-white">Now try it on a real order</h2>
+              <p className="mt-2 max-w-[56ch] leading-relaxed text-white/85">
+                Type in your own quotes without an account, or sign up to upload files, save comparisons and share the result.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button asChild className="bg-white text-brand-deep hover:bg-brand-2">
+                  <Link href="/tools/quote-comparison">Compare your quotes</Link>
+                </Button>
+                <Button asChild variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10">
+                  <Link href="/signup?ref=demo">Create a free account</Link>
+                </Button>
+              </div>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button variant="outline" onClick={() => go("review")}>
+                Edit the numbers
+              </Button>
               <Button variant="outline" onClick={() => go("setup")}>
                 Change what you&rsquo;re buying
               </Button>
@@ -145,7 +160,7 @@ function StepHeading({ headingRef, title, intro }: { headingRef: HeadingRef; tit
       <h1
         ref={headingRef}
         tabIndex={-1}
-        className="text-[2rem] leading-tight font-bold tracking-[-0.02em] text-ink outline-none"
+        className="t-h1 outline-none"
       >
         {title}
       </h1>
@@ -319,13 +334,14 @@ function UploadStep({ headingRef, onBack, onNext }: { headingRef: HeadingRef; on
         })}
       </ul>
 
-      <div
-        className="mt-4 flex max-w-3xl items-center gap-3 rounded-lg border border-dashed border-line-2 px-4 py-4 text-[14px] text-ink-3"
-        aria-disabled
-      >
-        <Upload className="size-5 shrink-0" aria-hidden />
-        <p>Uploading your own quotes needs an account, which is coming soon. The demo uses these three files.</p>
-      </div>
+      <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-2">
+        These three sample files are already prepared. With your own quotes, AsliRate reads PDF, Excel and Word files and
+        pasted text; for a photo or screenshot, you type the numbers in.{" "}
+        <Link href="/signup?ref=demo" className="font-semibold text-brand underline underline-offset-2">
+          Create a free account
+        </Link>{" "}
+        to upload your own.
+      </p>
 
       <div className="mt-10 flex flex-wrap gap-3">
         {done ? (

@@ -13,7 +13,7 @@ export function YourData() {
 
   return (
     <section aria-labelledby="your-data" className="mt-14 border-t border-line pt-10">
-      <h2 id="your-data" className="text-xl font-bold text-ink">
+      <h2 id="your-data" className="t-h3">
         Your data
       </h2>
       <p className="mt-2 max-w-[60ch] leading-relaxed text-ink-2">

@@ -119,7 +119,7 @@ export const POSTS: Post[] = [
       {
         type: "note",
         title: "Do this in two minutes",
-        text: "AsliRate reads PDF, Excel, Word and WhatsApp quotes, shows you the numbers to confirm, and ranks suppliers by this real cost. [Open the demo](/demo) to see this exact example, or [compare your own quotes free](/signup).",
+        text: "AsliRate reads PDF, Excel, Word and pasted WhatsApp quotes, shows you the numbers to confirm, and ranks suppliers by this real cost. [Open the demo](/demo) to see this exact example, or [compare your own quotes free](/signup).",
       },
     ],
     faq: [

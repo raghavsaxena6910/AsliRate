@@ -30,13 +30,34 @@ export default function DashboardPage() {
       <AppHeader />
       <main className="flex-1" data-clarity-mask="true">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-          <Suspense fallback={<p className="text-ink-3">Loading your comparisons…</p>}>
+          <Suspense fallback={<DashboardSkeleton />}>
             <Dashboard />
           </Suspense>
         </div>
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+/** Same shape as the loaded page, so nothing jumps when the list arrives. */
+function DashboardSkeleton() {
+  return (
+    <div role="status">
+      <span className="sr-only">Loading your comparisons</span>
+      <div aria-hidden className="motion-safe:animate-pulse">
+        <div className="h-9 w-56 rounded-md bg-paper-2" />
+        <div className="mt-3 h-5 w-72 max-w-full rounded-md bg-paper-2" />
+        <div className="mt-10 divide-y divide-line rounded-lg border border-line-2">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="flex items-center justify-between gap-4 px-5 py-5">
+              <div className="h-5 w-1/2 rounded bg-paper-2" />
+              <div className="h-6 w-24 rounded-full bg-paper-2" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -63,7 +84,7 @@ async function Dashboard() {
     <>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[2rem] leading-tight font-bold tracking-[-0.02em] text-ink">Comparisons</h1>
+          <h1 className="t-h1">Comparisons</h1>
           <p className="mt-1 text-ink-2">
             {profile.company_name}, {where}
           </p>
@@ -103,17 +124,17 @@ async function Dashboard() {
         </ul>
       ) : (
         <div className="rounded-lg border border-dashed border-line-2 px-6 py-12 text-center">
-          <h2 className="text-xl font-bold text-ink">No comparisons yet</h2>
+          <h2 className="t-h3">No comparisons yet</h2>
           <p className="mx-auto mt-2 max-w-[52ch] leading-relaxed text-ink-2">
-            Start with what you&rsquo;re buying, then add 2 to 6 supplier quotes. Want to see how it works first? Try the demo
-            with three sample quotes.
+            Start with what you&rsquo;re buying, then add 2 to 6 supplier quotes. Want to see how it works first? Open the worked
+            example with three sample quotes.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button asChild>
               <Link href="/comparisons/new">Start a comparison</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/demo">Open the demo</Link>
+              <Link href="/demo">See a worked example</Link>
             </Button>
           </div>
         </div>

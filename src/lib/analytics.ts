@@ -27,7 +27,8 @@ export type AnalyticsEvent =
   | "results_printed"
   | "calculator_used"
   | "gst_calculator_used"
-  | "quick_compare_used";
+  | "quick_compare_used"
+  | "hero_ledger_edited";
 
 /** Link this browser's events to the signed-in account (by id only, never email). */
 export function identify(userId: string) {

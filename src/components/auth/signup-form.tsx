@@ -22,7 +22,7 @@ export function SignupForm() {
     return (
       <div role="status" className="rounded-lg border border-line-2 p-6">
         <MailCheck className="size-8 text-stamp" aria-hidden />
-        <h2 className="mt-3 text-xl font-bold text-ink">Check your email</h2>
+        <h2 className="mt-3 t-h3">Check your email</h2>
         <p className="mt-2 leading-relaxed text-ink-2">
           We sent a confirmation link to <span className="font-semibold text-ink">{state.checkEmail}</span>. Open it on
           this device to finish creating your account. It can take a minute; check spam if it doesn&rsquo;t arrive.

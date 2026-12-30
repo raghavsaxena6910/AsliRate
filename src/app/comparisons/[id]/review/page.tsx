@@ -43,7 +43,7 @@ async function Review({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <h1 className="text-[2rem] leading-tight font-bold tracking-[-0.02em] text-ink">Check the numbers</h1>
+      <h1 className="t-h1">Check the numbers</h1>
       <p className="mt-2 max-w-[66ch] text-lg leading-relaxed text-ink-2">
         Here&rsquo;s what we found in each quote and the line it came from. The comparison uses exactly what you confirm here.
       </p>

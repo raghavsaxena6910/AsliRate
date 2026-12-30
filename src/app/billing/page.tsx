@@ -22,7 +22,7 @@ export default function BillingPage({ searchParams }: { searchParams: Search }) 
       <AppHeader />
       <main className="flex-1" data-clarity-mask="true">
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-          <h1 className="text-[2rem] leading-tight font-bold tracking-[-0.02em] text-ink">Plan and billing</h1>
+          <h1 className="t-h1">Plan and billing</h1>
           <Suspense fallback={<p className="mt-6 text-ink-3">Loading your plan…</p>}>
             <Billing searchParams={searchParams} />
           </Suspense>
@@ -65,8 +65,7 @@ async function Billing({ searchParams }: { searchParams: Search }) {
             Payment received. Welcome to Pro.
           </p>
         )}
-        <p className="text-sm font-semibold tracking-wide text-brand uppercase">Your plan</p>
-        <h2 className="mt-1 text-2xl font-bold text-ink">Pro, ₹{PRO_PRICE_RUPEES} a month</h2>
+        <h2 className="t-h2">You&rsquo;re on Pro, ₹{PRO_PRICE_RUPEES} a month</h2>
         <p className="mt-2 text-ink-2">
           {plan.status === "past_due"
             ? "Your last payment didn't go through. Update your payment method to keep Pro."
@@ -98,8 +97,7 @@ async function Billing({ searchParams }: { searchParams: Search }) {
         </p>
       )}
       <section className="mt-8 rounded-2xl border border-line-2 bg-paper-2 p-7">
-        <p className="text-sm font-semibold tracking-wide text-ink-3 uppercase">Your plan</p>
-        <h2 className="mt-1 text-2xl font-bold text-ink">Free</h2>
+        <h2 className="t-h2">You&rsquo;re on Free</h2>
         <p className="mt-2 text-ink-2">
           {plan.used} of {FREE_MONTHLY_LIMIT} comparisons used this month.{" "}
           {left === 0 ? `Your allowance resets on ${nextResetLabel()}.` : `${left} left until ${nextResetLabel()}.`}
@@ -110,7 +108,7 @@ async function Billing({ searchParams }: { searchParams: Search }) {
       </section>
 
       <section className="mt-6 rounded-2xl border-2 border-brand bg-white p-7">
-        <h2 className="text-2xl font-bold text-ink">
+        <h2 className="t-h2">
           Pro <span className="num">₹{PRO_PRICE_RUPEES}</span>
           <span className="text-base font-semibold text-ink-3"> a month + GST</span>
         </h2>

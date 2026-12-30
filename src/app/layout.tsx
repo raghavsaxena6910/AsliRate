@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | AsliRate",
   },
   description:
-    "Upload supplier quotes as PDFs, WhatsApp screenshots or Excel sheets. AsliRate counts GST credit, freight and minimum order to rank suppliers by what each order really costs.",
+    "Upload supplier quotes as PDFs, Excel sheets or pasted WhatsApp messages. AsliRate counts GST credit, freight and minimum order to rank suppliers by what each order really costs.",
   openGraph: {
     title: "AsliRate — Compare supplier quotes. Find the real rate.",
     description: "Rank supplier quotes by real landed cost in rupees: GST credit, freight and minimum order included.",

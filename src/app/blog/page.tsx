@@ -20,8 +20,7 @@ export default function BlogIndex() {
       <SiteHeader />
       <main className="flex-1">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
-          <p className="text-sm font-semibold tracking-wide text-brand uppercase">Guides</p>
-          <h1 className="mt-2 max-w-[22ch] text-[2.4rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance text-ink">
+          <h1 className="max-w-[22ch] t-h1">
             Buy smarter from suppliers
           </h1>
           <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink-2">
@@ -36,7 +35,7 @@ export default function BlogIndex() {
                   <p className="text-sm text-ink-3">
                     {p.tags.join(" · ")} · {readingMinutes(p)} min read
                   </p>
-                  <h2 className="mt-1 text-xl font-bold text-ink group-hover:text-brand">{p.title}</h2>
+                  <h2 className="mt-1 t-h3 group-hover:text-brand">{p.title}</h2>
                   <p className="mt-2 max-w-[70ch] leading-relaxed text-ink-2">{p.description}</p>
                   <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
                     Read the guide <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -47,7 +46,7 @@ export default function BlogIndex() {
           </ul>
 
           <section className="mt-12 rounded-2xl bg-paper-2 p-7">
-            <h2 className="text-xl font-bold text-ink">Free tool: landed cost calculator</h2>
+            <h2 className="t-h3">Free tool: landed cost calculator</h2>
             <p className="mt-2 max-w-[60ch] leading-relaxed text-ink-2">
               Enter one quote and see what each unit really costs after GST credit, freight and minimum order.
             </p>

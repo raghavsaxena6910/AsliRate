@@ -35,7 +35,7 @@ async function Quotes({ params }: { params: Promise<{ id: string }> }) {
   const quotes = await listQuotes(comparison.id);
   return (
     <>
-      <h1 className="text-[2rem] leading-tight font-bold tracking-[-0.02em] text-ink">Add the quotes</h1>
+      <h1 className="t-h1">Add the quotes</h1>
       <p className="mt-2 max-w-[62ch] text-lg leading-relaxed text-ink-2">
         One per supplier, in whatever form they sent it. Spreadsheets, PDFs with real text and pasted messages are read
         automatically; for photos you&rsquo;ll type the numbers.

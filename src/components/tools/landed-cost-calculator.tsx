@@ -114,7 +114,7 @@ export function LandedCostCalculator() {
             id="calc-rate"
             value={gstRate}
             onChange={(e) => setGstRate(e.target.value)}
-            className="h-11 w-full rounded-md border border-input bg-white px-3 text-[15px] text-ink"
+            className="h-11 w-full rounded-md border border-input bg-white px-3 text-base text-ink sm:text-[15px]"
           >
             {["0", "5", "18", "40"].map((r) => (
               <option key={r} value={r}>
@@ -154,8 +154,8 @@ export function LandedCostCalculator() {
         ) : (
           r && (
             <>
-              <p className="text-sm font-semibold tracking-wide text-ink-3 uppercase">Real cost per {singular(u)} you need</p>
-              <p className="num mt-1 text-[2.6rem] leading-none font-extrabold tracking-[-0.03em] text-brand-deep">
+              <p className="font-semibold text-ink-2">Real cost per {singular(u)} you need</p>
+              <p className="num mt-1 text-[2.6rem] leading-none font-bold tracking-[-0.03em] text-brand-deep">
                 {formatINR(r.effective_per_unit_paise)}
               </p>
               <p className="mt-2 text-ink-2">
@@ -184,9 +184,9 @@ export function LandedCostCalculator() {
                 </ul>
               )}
               <div className="mt-6 border-t border-line pt-5">
-                <p className="text-[15px] text-ink-2">Have quotes from more than one supplier? Upload them all and see them ranked.</p>
+                <p className="text-[15px] text-ink-2">Have quotes from more than one supplier? Type them in and see them ranked.</p>
                 <Button asChild className="mt-3">
-                  <Link href="/signup">Compare quotes free</Link>
+                  <Link href="/tools/quote-comparison">Compare your quotes</Link>
                 </Button>
               </div>
             </>

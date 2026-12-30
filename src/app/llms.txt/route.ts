@@ -6,7 +6,7 @@ const SITE = "https://www.aslirate.in";
 export function GET() {
   const body = `# AsliRate
 
-> AsliRate is a web app for Indian small businesses that compares supplier quotations. Buyers upload 2 to 6 quotes (PDF, Excel, Word, photos or WhatsApp text), confirm the numbers, and AsliRate ranks suppliers by the real landed cost of the order in rupees: GST input tax credit, freight, minimum order quantity and pack size included. The maths is done by a fixed, deterministic calculator.
+> AsliRate is a web app for Indian small businesses that compares supplier quotations. Buyers upload 2 to 6 quotes (PDF, Excel, Word or pasted WhatsApp text; for photos the buyer types the numbers), confirm the numbers, and AsliRate ranks suppliers by the real landed cost of the order in rupees: GST input tax credit, freight, minimum order quantity and pack size included. The maths is done by a fixed, deterministic calculator.
 
 Free plan: 3 comparisons a month. Pro: ₹999 a month plus GST for unlimited comparisons.
 

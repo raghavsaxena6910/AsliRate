@@ -27,8 +27,7 @@ export default function GstCalculatorPage() {
       <main className="flex-1">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-          <p className="text-sm font-semibold tracking-wide text-brand uppercase">Free tool</p>
-          <h1 className="mt-2 max-w-[24ch] text-[2.2rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance text-ink sm:text-[2.6rem]">
+          <h1 className="max-w-[24ch] t-h1">
             GST calculator
           </h1>
           <p className="mt-3 max-w-[64ch] text-lg leading-relaxed text-ink-2">

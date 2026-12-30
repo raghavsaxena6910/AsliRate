@@ -59,7 +59,7 @@ async function Results({ params }: { params: Promise<{ id: string }> }) {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm text-ink-3">Compared on {formatDate(result.input.as_of)}</p>
-          <h1 className="text-[2rem] leading-tight font-bold tracking-[-0.02em] text-ink">Results</h1>
+          <h1 className="t-h1">Results</h1>
         </div>
         <div className="flex flex-wrap gap-2 print:hidden">
           <Button asChild variant="outline" size="sm">

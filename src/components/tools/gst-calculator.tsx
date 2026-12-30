@@ -134,10 +134,10 @@ export function GstCalculator() {
         ) : (
           r && (
             <>
-              <p className="text-sm font-semibold tracking-wide text-ink-3 uppercase">
+              <p className="font-semibold text-ink-2">
                 {mode === "add" ? "Price including GST" : "Price before GST"}
               </p>
-              <p className="num mt-1 text-[2.6rem] leading-none font-extrabold tracking-[-0.03em] text-brand-deep">
+              <p className="num mt-1 text-[2.6rem] leading-none font-bold tracking-[-0.03em] text-brand-deep">
                 {formatINR(mode === "add" ? r.total_paise : r.base_paise)}
               </p>
               <p className="mt-2 text-ink-2">
@@ -167,7 +167,7 @@ export function GstCalculator() {
                     <Link href="/tools/landed-cost-calculator">Landed cost calculator</Link>
                   </Button>
                   <Button asChild variant="outline">
-                    <Link href="/signup">Compare quotes free</Link>
+                    <Link href="/tools/quote-comparison">Compare your quotes</Link>
                   </Button>
                 </div>
               </div>

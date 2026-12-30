@@ -33,7 +33,7 @@ export function LimitReached() {
   return (
     <div className="rounded-2xl border-2 border-brand bg-white p-7">
       <TrackOnMount event="free_limit_reached" />
-      <h2 className="text-xl font-bold text-ink">You&rsquo;ve used this month&rsquo;s 3 free comparisons</h2>
+      <h2 className="t-h3">You&rsquo;ve used this month&rsquo;s 3 free comparisons</h2>
       <p className="mt-2 leading-relaxed text-ink-2">
         Your free allowance resets on {nextResetLabel()}. Pro gives you unlimited comparisons for ₹999 a month, and you can
         cancel any time. Your past results stay open either way.

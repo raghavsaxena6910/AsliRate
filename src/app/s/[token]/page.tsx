@@ -53,7 +53,7 @@ async function Shared({ params }: { params: Promise<{ token: string }> }) {
   return (
     <>
       <p className="text-sm text-ink-3">Shared comparison · compared on {formatDate(input.as_of)}</p>
-      <h1 className="mt-1 text-[2rem] leading-tight font-bold tracking-[-0.02em] text-ink">{row.item_description}</h1>
+      <h1 className="mt-1 t-h1">{row.item_description}</h1>
       <p className="mt-1 text-ink-2">
         {formatQty(result.qty_needed_milli)} {input.unit} · {input.buyer_gst_registered ? "GST-registered buyer" : "not GST-registered"} ·{" "}
         {input.quotes.length} quotes
@@ -63,12 +63,11 @@ async function Shared({ params }: { params: Promise<{ token: string }> }) {
       </div>
 
       <aside className="mt-14 rounded-2xl bg-brand-deep p-7 text-white sm:p-9">
-        <p className="text-sm font-semibold tracking-wide text-brand-bright uppercase">Compared with AsliRate</p>
-        <h2 className="mt-2 max-w-[26ch] text-2xl leading-tight font-bold sm:text-[1.8rem]">
+        <h2 className="max-w-[26ch] text-2xl leading-tight font-bold sm:text-[1.8rem]">
           Got supplier quotes of your own? See which one is really cheapest.
         </h2>
         <p className="mt-3 max-w-[60ch] leading-relaxed text-white/85">
-          Upload PDFs, Excel sheets, photos or WhatsApp messages. AsliRate counts GST credit, freight and minimum orders, and
+          Upload PDFs and Excel sheets, or paste WhatsApp messages. AsliRate counts GST credit, freight and minimum orders, and
           ranks suppliers by what the order really costs. 3 comparisons a month are free.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">

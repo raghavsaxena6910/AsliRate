@@ -160,7 +160,7 @@ export function QuoteUploader({
           onChange={(e) => e.target.files && addFiles(e.target.files)}
           disabled={room <= 0 || busy}
         />
-        <p className="mt-2 text-sm text-ink-3">PDF, Excel (.xlsx), CSV, Word (.docx), photos or screenshots. Up to 20 MB each.</p>
+        <p className="mt-2 text-sm text-ink-3">We read PDF, Excel (.xlsx), CSV and Word (.docx) files for you. For photos and screenshots, you type the numbers. Up to 20 MB each.</p>
       </div>
 
       {items.length > 0 && (

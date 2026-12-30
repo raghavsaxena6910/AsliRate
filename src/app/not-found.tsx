@@ -8,8 +8,7 @@ export default function NotFound() {
       <SiteHeader />
       <main className="flex-1">
         <div className="mx-auto max-w-2xl px-4 py-20 sm:px-6">
-          <p className="num text-sm font-semibold tracking-wide text-brand uppercase">Error 404</p>
-          <h1 className="mt-2 text-[2.2rem] leading-tight font-bold tracking-[-0.02em] text-ink">We couldn&rsquo;t find that page</h1>
+          <h1 className="t-h1">We couldn&rsquo;t find that page</h1>
           <p className="mt-3 text-lg leading-relaxed text-ink-2">
             The link may be old, or a shared comparison may have been turned off by the person who shared it.
           </p>

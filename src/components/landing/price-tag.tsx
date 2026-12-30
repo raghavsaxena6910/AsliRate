@@ -42,7 +42,7 @@ export function PriceTag() {
           className="absolute top-5 left-1/2 size-5 -translate-x-1/2 rounded-full border-2 border-brand bg-paper-2"
         />
         <p className="text-center text-sm font-semibold text-ink-3">{q.supplier_name} quoted</p>
-        <p className="num text-center text-[2.6rem] leading-tight font-extrabold tracking-[-0.03em] text-ink-3 line-through decoration-2 decoration-ink-3/40">
+        <p className="num text-center text-[2.6rem] leading-tight font-bold tracking-[-0.03em] text-ink-3 line-through decoration-2 decoration-ink-3/40">
           {formatINR(q.unit_price_paise)}
           <span className="text-lg font-semibold"> a box</span>
         </p>
@@ -69,14 +69,14 @@ export function PriceTag() {
           <p className="text-sm font-semibold text-brand-deep">
             Asli rate, for the {need} you need
           </p>
-          <p className="num text-[2.6rem] leading-tight font-extrabold tracking-[-0.03em] text-brand-deep">
+          <p className="num text-[2.6rem] leading-tight font-bold tracking-[-0.03em] text-brand-deep">
             {formatINR(c.effective_per_unit_paise)}
             <span className="text-lg font-semibold"> a box</span>
           </p>
         </div>
       </div>
       <figcaption className="mt-5 text-center text-[13px] text-ink-3">
-        From the sample quotes in the demo. Buyer is GST-registered.
+        From the sample quotes in the worked example. Buyer is GST-registered.
       </figcaption>
     </figure>
   );

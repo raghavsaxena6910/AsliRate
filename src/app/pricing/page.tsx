@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const FREE = [
   `${FREE_MONTHLY_LIMIT} comparisons a month`,
-  "2 to 6 quotes per comparison: PDF, Excel, Word, photos or pasted WhatsApp text",
+  "2 to 6 quotes per comparison: PDF, Excel, Word or pasted WhatsApp text",
   "Real cost per unit with GST credit, freight, minimum order and pack size",
   "Plain-language reasons for the ranking",
 ];
@@ -53,7 +53,7 @@ export default function PricingPage() {
       <SiteHeader />
       <main className="flex-1">
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-          <h1 className="max-w-[20ch] text-[2.4rem] leading-[1.1] font-bold tracking-[-0.02em] text-ink">
+          <h1 className="max-w-[20ch] t-h1">
             Start free. Pay when it&rsquo;s saving you money.
           </h1>
           <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-ink-2">
@@ -63,9 +63,9 @@ export default function PricingPage() {
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <section className="flex flex-col rounded-2xl border border-line-2 bg-paper-2 p-7">
-              <h2 className="text-xl font-bold text-ink">Free</h2>
+              <h2 className="t-h3">Free</h2>
               <p className="mt-3">
-                <span className="num text-[2.6rem] leading-none font-extrabold tracking-[-0.03em] text-ink">₹0</span>
+                <span className="num text-[2.6rem] leading-none font-bold tracking-[-0.03em] text-ink">₹0</span>
               </p>
               <p className="mt-1 text-ink-3">No card needed</p>
               <ul className="mt-6 flex-1 space-y-2.5 text-ink-2">
@@ -82,9 +82,9 @@ export default function PricingPage() {
             </section>
 
             <section className="flex flex-col rounded-2xl border-2 border-brand bg-white p-7 shadow-[0_24px_48px_-32px_rgba(5,77,39,0.5)]">
-              <h2 className="text-xl font-bold text-ink">Pro</h2>
+              <h2 className="t-h3">Pro</h2>
               <p className="mt-3">
-                <span className="num text-[2.6rem] leading-none font-extrabold tracking-[-0.03em] text-ink">
+                <span className="num text-[2.6rem] leading-none font-bold tracking-[-0.03em] text-ink">
                   ₹{PRO_PRICE_RUPEES}
                 </span>
                 <span className="text-lg font-semibold text-ink-3"> / month</span>
@@ -106,7 +106,7 @@ export default function PricingPage() {
           </div>
 
           <section className="mt-16 max-w-3xl">
-            <h2 className="text-2xl font-bold text-ink">Questions</h2>
+            <h2 className="t-h2">Questions</h2>
             <dl className="mt-4 divide-y divide-line border-y border-line">
               {FAQ.map(([q, a]) => (
                 <div key={q} className="py-5">

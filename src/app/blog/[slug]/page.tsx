@@ -77,7 +77,7 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
             </Link>{" "}
             / {post.tags[0]}
           </nav>
-          <h1 className="mt-3 text-[2.1rem] leading-[1.12] font-bold tracking-[-0.02em] text-balance text-ink sm:text-[2.5rem]">
+          <h1 className="mt-3 t-h1">
             {post.title}
           </h1>
           <p className="mt-4 text-sm text-ink-3">
@@ -89,8 +89,8 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
             {readingMinutes(post)} min read
           </p>
 
-          <div className="mt-7 rounded-xl border-l-4 border-brand bg-brand-2 px-5 py-4">
-            <p className="text-sm font-semibold tracking-wide text-brand-deep uppercase">Short answer</p>
+          <div className="mt-7 rounded-xl bg-brand-2 px-6 py-5">
+            <p className="font-semibold text-brand-deep">Short answer</p>
             <p className="mt-1.5 leading-relaxed text-ink">{post.answer}</p>
           </div>
 
@@ -115,7 +115,7 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
 
           {post.faq && (
             <section className="mt-12">
-              <h2 className="text-2xl font-bold text-ink">Common questions</h2>
+              <h2 className="text-[1.45rem] font-bold tracking-[-0.02em] text-ink">Common questions</h2>
               <dl className="mt-4 divide-y divide-line border-y border-line">
                 {post.faq.map((f) => (
                   <div key={f.q} className="py-4">
@@ -128,9 +128,9 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
           )}
 
           <section className="mt-12 rounded-2xl border-2 border-brand p-7">
-            <h2 className="text-xl font-bold text-ink">Compare your own quotes in two minutes</h2>
+            <h2 className="t-h3">Compare your own quotes in two minutes</h2>
             <p className="mt-2 leading-relaxed text-ink-2">
-              Upload 2 to 6 quotes as PDF, Excel, Word, photos or WhatsApp text. AsliRate ranks suppliers by what the order
+              Upload 2 to 6 quotes as PDF, Excel, Word or pasted WhatsApp text. AsliRate ranks suppliers by what the order
               really costs. 3 comparisons a month are free.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -138,7 +138,7 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
                 <Link href="/signup">Start free</Link>
               </Button>
               <Button asChild variant="outline">
-                <Link href="/demo">See the demo</Link>
+                <Link href="/demo">See a worked example</Link>
               </Button>
             </div>
           </section>
